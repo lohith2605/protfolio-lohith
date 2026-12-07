@@ -1,15 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, Download, MapPin, Terminal } from 'lucide-react';
+import { ArrowDown, Download, Terminal } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import ParticleCanvas from '../components/ParticleCanvas';
 import MagneticButton from '../components/MagneticButton';
-import {
-  GithubIcon,
-  LinkedinIcon,
-  LeetcodeIcon,
-  YoutubeIcon,
-} from '../components/Icons';
 import { scrollToSection } from '../utils/scroll';
 
 interface HeroProps {
@@ -176,7 +170,7 @@ export default function Hero({ ready }: HeroProps) {
           {/* Magnetic CTA Buttons */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center justify-center gap-4 mb-10"
+            className="flex flex-wrap items-center justify-center gap-4"
           >
             <MagneticButton>
               <a
@@ -203,92 +197,8 @@ export default function Hero({ ready }: HeroProps) {
               </a>
             </MagneticButton>
           </motion.div>
-
-          {/* Social Links & Location */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-wrap items-center justify-center gap-3"
-          >
-            <a
-              href={personalInfo.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              title="GitHub"
-              className="p-2.5 rounded-xl glass-card text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] transition-all"
-            >
-              <GithubIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={personalInfo.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-              className="p-2.5 rounded-xl glass-card text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] transition-all"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={personalInfo.socials.leetcode}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LeetCode"
-              title="LeetCode"
-              className="p-2.5 rounded-xl glass-card text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] transition-all"
-            >
-              <LeetcodeIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={personalInfo.socials.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-              title="YouTube (Tanglish DSA & Web Dev)"
-              className="p-2.5 rounded-xl glass-card text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] transition-all"
-            >
-              <YoutubeIcon className="w-4 h-4" />
-            </a>
-
-            <span className="hidden sm:inline-flex items-center gap-1.5 ml-2 pl-3 border-l border-[var(--border)] font-mono text-xs text-[var(--muted)]">
-              <MapPin className="w-3.5 h-3.5 text-[var(--accent)]" />
-              <span>{personalInfo.location}</span>
-            </span>
-          </motion.div>
         </motion.div>
       </div>
-
-      {/* Scroll Down Indicator */}
-      <motion.div
-        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-        animate={ready ? { opacity: 1 } : undefined}
-        transition={{ delay: 0.85, duration: 0.5 }}
-        className="mt-12 flex justify-center relative z-10"
-      >
-        <button
-          type="button"
-          onClick={() => scrollToSection('#about', 80)}
-          aria-label="Scroll to About section"
-          className="group flex flex-col items-center gap-2 text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-        >
-          <span className="font-mono text-[10px] uppercase tracking-[0.26em]">
-            Scroll
-          </span>
-          <span className="w-[1px] h-9 bg-[var(--border)] relative overflow-hidden">
-            <motion.span
-              animate={
-                prefersReducedMotion ? undefined : { y: ['-100%', '100%'] }
-              }
-              transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-              style={{
-                background:
-                  'linear-gradient(to bottom, transparent, var(--accent))',
-              }}
-              className="absolute inset-x-0 top-0 h-1/2"
-            />
-          </span>
-        </button>
-      </motion.div>
     </section>
   );
 }

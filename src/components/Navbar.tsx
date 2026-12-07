@@ -1,6 +1,6 @@
 import { useState, useEffect, MouseEvent } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { Menu, X, Download, Palette } from 'lucide-react';
+import { Menu, X, Palette } from 'lucide-react';
 import { navLinks, personalInfo } from '../data/portfolioData';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useTheme } from '../context/ThemeContext';
@@ -114,7 +114,7 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Desktop Actions: Theme Toggle + Resume */}
+            {/* Desktop Actions: Theme Toggle */}
             <div className="hidden lg:flex items-center gap-2.5">
               <button
                 type="button"
@@ -128,15 +128,6 @@ export default function Navbar() {
                   {theme === 'gold' ? 'Gold' : 'Blue'}
                 </span>
               </button>
-
-              <a
-                href={personalInfo.resumeUrl}
-                download={personalInfo.resumeFileName}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-90 shadow-glow transition-all"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Resume</span>
-              </a>
             </div>
 
             {/* Mobile Controls */}
@@ -246,16 +237,6 @@ export default function Navbar() {
                     {theme === 'gold' ? 'Black & Gold' : 'Midnight Blue'}
                   </span>
                 </button>
-
-                <a
-                  href={personalInfo.resumeUrl}
-                  download={personalInfo.resumeFileName}
-                  onClick={() => setIsOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] shadow-glow"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Resume</span>
-                </a>
               </div>
             </motion.aside>
           </>

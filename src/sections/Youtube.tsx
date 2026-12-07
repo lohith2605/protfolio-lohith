@@ -15,8 +15,8 @@ export default function Youtube() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
           eyebrow="05 / YouTube & Content"
-          title="Teaching DSA & Web Dev in Tanglish"
-          description="Simplifying algorithms, Java DSA patterns, and full-stack MERN concepts for B.Tech students."
+          title="Sharing DSA & Web Dev in Tanglish"
+          description="Documenting what I learn in algorithms, Java DSA patterns, and full-stack MERN builds for fellow B.Tech students."
         />
 
         <motion.div

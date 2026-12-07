@@ -18,31 +18,53 @@ export interface StatCounter {
   sublabel: string;
 }
 
+export type SkillLevel = 'core' | 'learning' | 'exploring';
+
+export type SkillIconKey =
+  | 'html5'
+  | 'css3'
+  | 'javascript'
+  | 'mongodb'
+  | 'express'
+  | 'react'
+  | 'nodejs'
+  | 'aiml';
+
 export interface SkillEntry {
   name: string;
-  level: number;
-  context: string;
+  icon: SkillIconKey;
+  level: SkillLevel;
 }
 
 export interface SkillGroup {
-  id: 'frontend' | 'backend' | 'database' | 'tools' | 'dsa';
+  id: 'frontend-foundations' | 'mern-stack' | 'exploring-ai-ml';
   title: string;
-  subtitle: string;
+  tag?: string;
+  note?: string;
   skills: SkillEntry[];
 }
 
-export interface TimelineEntry {
+export interface ExperienceItem {
   id: string;
-  type: 'experience' | 'education';
-  badge: string;
-  title: string;
   organization: string;
+  tag?: string;
+  role: string;
+  dates: string;
   location: string;
+  bullets: string[];
+  techStack: string[];
+  certificateUrl: string;
+}
+
+export interface EducationItem {
+  id: string;
+  variant: 'main' | 'slim';
+  degree: string;
+  institution: string;
+  location?: string;
   period: string;
-  highlightMetric: string;
-  description: string;
-  highlights: string[];
-  tags: string[];
+  score: string;
+  summary?: string;
 }
 
 export interface ProjectItem {
@@ -101,10 +123,10 @@ export const personalInfo = {
     'Full Stack Developer',
     'MERN Developer',
     'DSA Enthusiast',
-    'YouTube Educator',
+    'Learning in Public',
   ],
   tagline:
-    'Final-year B.Tech CSE student engineering scalable MERN applications, mastering Data Structures & Algorithms in Java, and teaching web dev in Tanglish.',
+    'Final-year B.Tech CSE student engineering scalable MERN applications, mastering Data Structures & Algorithms in Java, and sharing what I learn in Tanglish.',
   availability: 'Open to Internships & Full-Stack SDE Roles',
   location: 'Khammam, Telangana, India',
   college: 'Swarna Bharathi Institute of Science and Technology',
@@ -124,7 +146,7 @@ export const personalInfo = {
   },
   aboutBio: [
     'I am Lohith Basetti, a final-year B.Tech Computer Science and Engineering undergraduate at Swarna Bharathi Institute of Science and Technology (Khammam, Telangana), graduating in May 2027 with a CGPA of 8.45.',
-    'As a Full Stack Web Developer specializing in the MERN stack and DSA in Java, I enjoy turning complex ideas into clean, fast, user-focused products. During my internship at Embrizon Technologies India (Feb–May 2025), I contributed directly to EduTrack—building interactive DSA tracking and placement preparation modules.',
+    'As a Full Stack Web Developer specializing in the MERN stack and DSA in Java, I enjoy turning complex ideas into clean, fast, user-focused products. Across two internships — Embrizon Technologies India (Feb–May 2025) and Shnoor International LLC (Oct–Nov 2026) — I built features for EduTrack, Utsav, Learn Space LMS, and an HRMS using React, Node.js, and Express.',
     'Outside of shipping code, I run a Tanglish YouTube channel dedicated to breaking down Data Structures, Algorithms, and modern web development in an approachable way for fellow B.Tech students.',
   ],
   stats: [
@@ -138,119 +160,103 @@ export const personalInfo = {
       label: 'Key Projects',
       numericValue: 6,
       suffix: '+',
-      sublabel: 'MERN & Applied ML/DL',
+      sublabel: 'MERN ',
     },
     {
-      label: 'Industry Internship',
-      numericValue: 3,
-      suffix: ' Mo',
-      sublabel: 'Embrizon Technologies',
+      label: 'Industry Internships',
+      numericValue: 2,
+      sublabel: 'Embrizon · Shnoor (5 months total)',
     },
     {
       // TODO: Update numericValue with your exact published YouTube video count
       label: 'Tanglish Videos',
-      numericValue: 20,
+      numericValue: 10,
       suffix: '+',
-      sublabel: 'DSA & Web Dev Tutorials',
+      sublabel: 'DSA & Web Dev Learnings',
     },
   ] as StatCounter[],
 };
 
 export const skillsData: SkillGroup[] = [
   {
-    id: 'frontend',
-    title: 'Frontend',
-    subtitle: 'Interactive, responsive interfaces & motion systems',
+    id: 'frontend-foundations',
+    title: 'Frontend Foundations',
     skills: [
-      { name: 'React.js', level: 90, context: 'Hooks, Context, SPA Architecture' },
-      { name: 'JavaScript (ES6+)', level: 88, context: 'Async/Await, DOM, Closures' },
-      { name: 'Tailwind CSS', level: 92, context: 'Responsive Design Systems' },
-      { name: 'HTML5 & CSS3', level: 92, context: 'Semantic Markup, Grid & Flexbox' },
-      { name: 'Framer Motion', level: 82, context: 'Spring Physics & Scroll Reveals' },
+      { name: 'HTML5', icon: 'html5', level: 'core' },
+      { name: 'CSS3', icon: 'css3', level: 'core' },
+      { name: 'JavaScript', icon: 'javascript', level: 'core' },
     ],
   },
   {
-    id: 'backend',
-    title: 'Backend',
-    subtitle: 'Scalable APIs, auth flows & server architecture',
+    id: 'mern-stack',
+    title: 'MERN Stack',
+    tag: 'currently learning',
     skills: [
-      { name: 'Node.js', level: 85, context: 'Event-Driven Server Logic' },
-      { name: 'Express.js', level: 86, context: 'Routing, Middleware & Controllers' },
-      { name: 'RESTful APIs', level: 88, context: 'CRUD, Validation & Error Handling' },
-      { name: 'JWT Authentication', level: 82, context: 'Stateless Auth & Role Guards' },
+      { name: 'MongoDB', icon: 'mongodb', level: 'learning' },
+      { name: 'Express.js', icon: 'express', level: 'learning' },
+      { name: 'React.js', icon: 'react', level: 'learning' },
+      { name: 'Node.js', icon: 'nodejs', level: 'learning' },
     ],
   },
   {
-    id: 'database',
-    title: 'Database',
-    subtitle: 'Document & relational persistence models',
-    skills: [
-      { name: 'MongoDB', level: 86, context: 'Mongoose ODM & Aggregations' },
-      { name: 'PostgreSQL', level: 78, context: 'Relational Schemas & Joins' },
-      { name: 'SQL', level: 80, context: 'Complex Queries & Indexing' },
-    ],
-  },
-  {
-    id: 'tools',
-    title: 'Tools',
-    subtitle: 'Version control, debugging & cloud deployment',
-    skills: [
-      { name: 'Git & GitHub', level: 88, context: 'Branching, PRs & Collaboration' },
-      { name: 'VS Code', level: 92, context: 'Primary Engineering IDE' },
-      { name: 'IntelliJ IDEA', level: 85, context: 'Java Debugging & Profiling' },
-      { name: 'Postman', level: 84, context: 'API Testing & Collections' },
-      { name: 'Vercel', level: 88, context: 'CI/CD Frontend Hosting' },
-    ],
-  },
-  {
-    id: 'dsa',
-    title: 'DSA / Java',
-    subtitle: 'Problem solving & core computer science rigor',
-    skills: [
-      { name: 'Java (Core & OOP)', level: 90, context: 'Collections, Generics & Design' },
-      { name: 'Data Structures', level: 86, context: 'Arrays, Trees, Graphs, Heaps' },
-      { name: 'Algorithms', level: 84, context: 'DP, Greedy, Recursion & Binary Search' },
-      { name: 'LeetCode Practice', level: 82, context: 'Consistent Problem Solving' },
-    ],
+    id: 'exploring-ai-ml',
+    title: 'Exploring: AI & ML',
+    note: 'Curious about this and learning step by step',
+    skills: [{ name: 'AI & ML', icon: 'aiml', level: 'exploring' }],
   },
 ];
 
-export const timelineData: TimelineEntry[] = [
+export const experienceData: ExperienceItem[] = [
   {
     id: 'embrizon-internship',
-    type: 'experience',
-    badge: 'Industry Internship',
-    title: 'Full Stack Web Development Intern',
     organization: 'Embrizon Technologies India',
-    location: 'Remote, India',
-    period: 'Feb 2025 – May 2025',
-    highlightMetric: '3 Months • Verified',
-    description:
-      'Completed a structured full-stack engineering internship focused on building responsive React interfaces, REST APIs, and student productivity modules.',
-    highlights: [
-      'Built responsive, component-driven interfaces using React.js, JavaScript, HTML5, and CSS3.',
-      'Engineered 4 core modules in EduTrack covering DSA tracking, course roadmaps, resource sharing, and placement prep.',
-      'Collaborated with structured Git version control workflows and clean modular commits on GitHub.',
+    tag: 'Industry Internship',
+    role: 'Full Stack Web Development Intern',
+    dates: 'Feb 2025 - May 2025 (3 months)',
+    location: 'Remote',
+    bullets: [
+      'Built responsive React interfaces with REST API integration',
+      'Engineered 4 core modules in EduTrack: DSA tracking, course roadmaps, resource sharing, placement prep',
     ],
-    tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Git'],
+    techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+    // TODO: Replace with your Embrizon certificate URL
+    certificateUrl: '#certificate-embrizon',
   },
   {
-    id: 'btech-cse',
-    type: 'education',
-    badge: 'Undergraduate Degree',
-    title: 'B.Tech in Computer Science & Engineering',
-    organization: 'Swarna Bharathi Institute of Science and Technology',
-    location: 'Khammam, Telangana',
-    period: 'Aug 2023 – May 2027',
-    highlightMetric: 'CGPA: 8.45',
-    description:
-      'Final-year Computer Science & Engineering undergraduate building strong foundations in algorithms, software systems, and full-stack product engineering.',
-    highlights: [
-      'Maintaining a strong academic cumulative GPA of 8.45 across semesters.',
-      'Completed core coursework in Data Structures, Algorithms, OOP in Java, DBMS, and Web Technologies.',
-      'Mentoring peers through a Tanglish YouTube channel explaining DSA and full-stack concepts.',
+    id: 'shnoor-internship',
+    organization: 'Shnoor International LLC',
+    tag: 'Industry Internship',
+    role: 'Software Engineer Trainee',
+    dates: 'Oct 2026 - Nov 2026 (2 months)',
+    location: 'Remote',
+    bullets: [
+      'Developed features for three web applications (Utsav, Learn Space LMS and an HRMS) using React, Node.js and Express in a remote team setup.',
+      'Implemented role-based access and dashboards in Learn Space, built real-time organizer-attendee chat with Socket.IO in Utsav, and validated APIs with Postman for mentor reviews.',
     ],
-    tags: ['B.Tech CSE', 'Java DSA', 'DBMS', 'Software Engineering'],
+    techStack: [
+      'React.js',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Socket.IO',
+      'Postman',
+    ],
+    // TODO: Replace with your Shnoor certificate URL
+    certificateUrl: '#certificate-shnoor',
+  },
+];
+
+export const educationData: EducationItem[] = [
+  {
+    id: 'btech-cse',
+    variant: 'main',
+    degree: 'B.Tech in CSE',
+    institution: 'Swarna Bharathi Institute of Science and Technology',
+    location: 'Khammam',
+    period: 'Aug 2023 - May 2027',
+    score: 'CGPA 8.45',
+    summary:
+      'Final-year undergraduate building software engineering fundamentals alongside full-stack projects.',
   },
 ];
 
@@ -406,13 +412,13 @@ export const projectsData: ProjectItem[] = [
 
 export const youtubeData: YoutubeData = {
   channelName: 'Lohith Tech • Tanglish',
-  languageTag: 'Tanglish (Tamil + English)',
-  tagline: 'Demystifying DSA in Java & Full Stack Web Dev for B.Tech Students',
+  languageTag: 'Tanglish (Telugu + English)',
+  tagline: 'Sharing My DSA in Java & Full Stack Web Dev Journey for B.Tech Students',
   description:
-    'I run a Tanglish YouTube channel built for B.Tech students—breaking down Data Structures & Algorithms in Java, MERN stack architecture, and placement preparation without overwhelming jargon.',
+    'I run a Tanglish YouTube channel built for B.Tech students—sharing what I learn across Data Structures & Algorithms in Java, MERN stack architecture, and placement preparation without overwhelming jargon.',
   // TODO: Replace with your exact YouTube channel URL or featured playlist URL
   channelUrl: 'https://www.youtube.com/@lohithbasetti',
-  featuredTitle: 'DSA in Java & MERN Stack — Zero to Placement Ready',
+  featuredTitle: 'DSA in Java & MERN Stack — Learning in Public',
   featuredSubtitle: 'Step-by-step Tanglish walkthroughs, dry runs & live coding',
   topics: [
     'DSA in Java (Arrays, Trees, Graphs, DP)',
@@ -457,14 +463,14 @@ export const achievementsData: AchievementItem[] = [
     date: '2023 – 2027',
     badge: 'B.Tech CSE',
     description:
-      'Sustained academic performance alongside full-stack projects, Java DSA practice, and Tanglish tech mentoring.',
+      'Sustained academic performance alongside full-stack projects, Java DSA practice, and sharing learnings in Tanglish.',
   },
 ];
 
 export const contactConfig = {
   heading: "Let's Build Something Together.",
   subheading:
-    'Whether you are hiring for a Software Engineering / MERN internship, collaborating on a build, or reaching out about my YouTube tutorials, drop a note below.',
+    'Whether you are hiring for a Software Engineering / MERN internship, collaborating on a build, or reaching out about my YouTube videos, drop a note below.',
   // TODO: Add your Formspree endpoint (e.g. "https://formspree.io/f/yourFormId")
   // When empty, the form safely falls back to opening your email client and still shows confirmation feedback.
   formspreeEndpoint: '',
