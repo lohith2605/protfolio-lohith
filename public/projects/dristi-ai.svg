@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <!-- Dark Deepslate Canvas -->
+  <rect width="800" height="500" fill="#0F172A"/>
+  
+  <!-- Subtle Header -->
+  <rect x="24" y="24" width="752" height="48" rx="10" fill="#1E293B" stroke="#334155"/>
+  <circle cx="50" cy="48" r="6" fill="#2563EB"/>
+  <text x="68" y="52" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Dristi AI</text>
+  <text x="136" y="52" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">| Explainable Diabetic Retinopathy Diagnostic System</text>
+
+  <rect x="640" y="36" width="120" height="24" rx="12" fill="#2563EB" fill-opacity="0.2" stroke="#2563EB"/>
+  <text x="656" y="52" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Model: CNN+GradCAM</text>
+
+  <!-- Left Card: Retinal Scan Analysis -->
+  <rect x="24" y="90" width="460" height="384" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="44" y="122" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Retinal Fundus Scan & Grad-CAM Heatmap</text>
+
+  <!-- Fundus Eye Graphic -->
+  <g transform="translate(60, 140)">
+    <circle cx="170" cy="140" r="120" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+    <!-- Retinal blood vessels (abstract lines) -->
+    <path d="M170 140 Q 140 100 110 80 M170 140 Q 190 90 230 70 M170 140 Q 130 180 90 200 M170 140 Q 210 190 250 210" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.6"/>
+    <path d="M170 140 Q 160 80 180 50 M170 140 Q 120 130 70 140 M170 140 Q 220 150 270 130" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7"/>
+    <!-- Optic Disc -->
+    <circle cx="170" cy="140" r="22" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B" stroke-width="2"/>
+    <!-- Grad-CAM attention zone (Cobalt and Cyan highlights) -->
+    <circle cx="210" cy="120" r="42" fill="#2563EB" fill-opacity="0.35"/>
+    <circle cx="210" cy="120" r="24" fill="#38BDF8" fill-opacity="0.45"/>
+    <circle cx="210" cy="120" r="10" fill="#FFFFFF" fill-opacity="0.7"/>
+    <!-- Target marker -->
+    <circle cx="210" cy="120" r="54" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="4 4"/>
+  </g>
+  <text x="60" y="440" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Active Attention Layer: ConvBlock-5 • Focus on microaneurysms & exudates</text>
+
+  <!-- Right Panel: Explainable Insights & Metrics -->
+  <rect x="504" y="90" width="272" height="384" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="524" y="122" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Clinical Interpretation</text>
+
+  <!-- Severity Rating -->
+  <rect x="524" y="142" width="232" height="66" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="540" y="166" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Classification Result</text>
+  <text x="540" y="192" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Moderate NPDR</text>
+
+  <!-- Model Confidence -->
+  <text x="524" y="235" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Model Confidence: 94.6%</text>
+  <rect x="524" y="245" width="232" height="8" rx="4" fill="#334155"/>
+  <rect x="524" y="245" width="219" height="8" rx="4" fill="#2563EB"/>
+
+  <!-- Key Clinical Features Detected -->
+  <text x="524" y="282" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Feature Attribution Matrix</text>
+
+  <rect x="524" y="296" width="232" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+  <text x="536" y="318" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11">Microaneurysms Detected</text>
+  <text x="720" y="318" fill="#10B981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">High</text>
+
+  <rect x="524" y="338" width="232" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+  <text x="536" y="360" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11">Hard Exudates Localization</text>
+  <text x="720" y="360" fill="#F59E0B" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Med</text>
+
+  <rect x="524" y="380" width="232" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+  <text x="536" y="402" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11">Hemorrhages Localization</text>
+  <text x="720" y="402" fill="#10B981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Low</text>
+
+  <rect x="524" y="426" width="232" height="36" rx="6" fill="#2563EB"/>
+  <text x="580" y="449" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Download Report PDF</text>
+</svg>
+

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#05080F"/>
+  <rect x="20" y="20" width="760" height="460" rx="16" fill="#0B1220" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="20" y="20" width="760" height="52" rx="16" fill="#0F1A2E"/>
+  <rect x="20" y="56" width="760" height="16" fill="#0F1A2E"/>
+  <line x1="20" y1="72" x2="780" y2="72" stroke="#1E293B"/>
+  <circle cx="48" cy="46" r="6" fill="#3B82F6"/>
+  <text x="66" y="50" fill="#E6EDF7" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Crime Data Analysis &amp; Prediction</text>
+  <rect x="610" y="34" width="146" height="24" rx="12" fill="#3B82F6" fill-opacity="0.2" stroke="#3B82F6"/>
+  <text x="628" y="50" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="11" font-weight="600">ML / Deep Learning</text>
+
+  <!-- Left Panel: Geospatial Hotspot Grid -->
+  <rect x="40" y="92" width="440" height="366" rx="12" fill="#0F1A2E" stroke="#1E293B"/>
+  <text x="60" y="122" fill="#E6EDF7" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Spatio-Temporal Hotspot Map</text>
+
+  <!-- Abstract Grid + Hotspot Zones -->
+  <rect x="60" y="140" width="400" height="256" rx="10" fill="#05080F" stroke="#1E293B"/>
+  <line x1="60" y1="204" x2="460" y2="204" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <line x1="60" y1="268" x2="460" y2="268" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <line x1="60" y1="332" x2="460" y2="332" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <line x1="160" y1="140" x2="160" y2="396" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <line x1="260" y1="140" x2="260" y2="396" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <line x1="360" y1="140" x2="360" y2="396" stroke="#1E293B" stroke-dasharray="4 4"/>
+
+  <circle cx="190" cy="230" r="46" fill="#3B82F6" fill-opacity="0.24"/>
+  <circle cx="190" cy="230" r="22" fill="#3B82F6" fill-opacity="0.45"/>
+  <circle cx="190" cy="230" r="7" fill="#E6EDF7"/>
+
+  <circle cx="330" cy="300" r="54" fill="#D4AF37" fill-opacity="0.22"/>
+  <circle cx="330" cy="300" r="26" fill="#D4AF37" fill-opacity="0.4"/>
+  <circle cx="330" cy="300" r="8" fill="#F5F1E6"/>
+
+  <circle cx="290" cy="190" r="28" fill="#3B82F6" fill-opacity="0.22"/>
+  <circle cx="290" cy="190" r="6" fill="#60A5FA"/>
+  <text x="60" y="432" fill="#8A98B3" font-family="system-ui, sans-serif" font-size="11">Feature Pipeline: Temporal Windowing + Geospatial Clustering</text>
+
+  <!-- Right Panel: Trend & Model Insights -->
+  <rect x="500" y="92" width="260" height="366" rx="12" fill="#0F1A2E" stroke="#1E293B"/>
+  <text x="520" y="122" fill="#E6EDF7" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Predictive Insights</text>
+
+  <!-- Mini Trend Line -->
+  <rect x="520" y="142" width="220" height="118" rx="10" fill="#05080F" stroke="#1E293B"/>
+  <text x="536" y="164" fill="#8A98B3" font-family="system-ui, sans-serif" font-size="11">Forecast Trend Curve</text>
+  <polyline points="536,232 572,216 608,224 644,196 680,202 720,176" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="720" cy="176" r="4" fill="#D4AF37"/>
+
+  <!-- Model Cards -->
+  <rect x="520" y="276" width="220" height="50" rx="8" fill="#05080F" stroke="#1E293B"/>
+  <text x="536" y="298" fill="#E6EDF7" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Random Forest / XGBoost</text>
+  <text x="536" y="316" fill="#8A98B3" font-family="system-ui, sans-serif" font-size="10">Category &amp; Risk Classification</text>
+
+  <rect x="520" y="336" width="220" height="50" rx="8" fill="#05080F" stroke="#1E293B"/>
+  <text x="536" y="358" fill="#E6EDF7" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Deep Neural Sequence</text>
+  <text x="536" y="376" fill="#8A98B3" font-family="system-ui, sans-serif" font-size="10">Time-Series Pattern Detection</text>
+
+  <rect x="520" y="400" width="220" height="38" rx="8" fill="#3B82F6"/>
+  <text x="562" y="424" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Interactive EDA Dashboard</text>
+</svg>

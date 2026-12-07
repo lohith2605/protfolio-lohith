@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Theme B: Black & Gold (Default) */
+  :root,
+  html[data-theme='gold'] {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --card: #161616;
+    --card-glass: rgba(22, 22, 22, 0.78);
+    --accent: #d4af37;
+    --accent-secondary: #b8902b;
+    --accent-contrast: #0a0a0a;
+    --glow: rgba(212, 175, 55, 0.35);
+    --glow-soft: rgba(212, 175, 55, 0.14);
+    --text: #f5f1e6;
+    --muted: #a39b85;
+    --border: rgba(245, 241, 230, 0.09);
+    --border-accent: rgba(212, 175, 55, 0.35);
+    --particle-rgb: 212, 175, 55;
+  }
+
+  /* Theme A: Midnight Blue */
+  html[data-theme='blue'] {
+    --bg: #05080f;
+    --surface: #0b1220;
+    --card: #0f1a2e;
+    --card-glass: rgba(15, 26, 46, 0.76);
+    --accent: #3b82f6;
+    --accent-secondary: #1e40af;
+    --accent-contrast: #ffffff;
+    --glow: rgba(59, 130, 246, 0.35);
+    --glow-soft: rgba(59, 130, 246, 0.14);
+    --text: #e6edf7;
+    --muted: #8a98b3;
+    --border: rgba(230, 237, 247, 0.09);
+    --border-accent: rgba(59, 130, 246, 0.38);
+    --particle-rgb: 59, 130, 246;
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background: var(--glow);
+    color: var(--text);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Glassmorphism surface helper */
+.glass-card {
+  background: var(--card-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.75);
+}
+
+.glass-card-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.glass-card-hover:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 32px -12px var(--glow);
+}
+
+/* Subtle architectural grid overlay */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Animated gradient text utility */
+.text-accent-gradient {
+  background: linear-gradient(135deg, var(--text) 15%, var(--accent) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom themed scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-accent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Floating label input helpers */
+.floating-field:focus ~ .floating-label,
+.floating-field:not(:placeholder-shown) ~ .floating-label {
+  transform: translateY(-1.35rem) scale(0.84);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

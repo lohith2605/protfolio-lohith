@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <!-- Background -->
+  <rect width="800" height="500" fill="#0F172A"/>
+  <rect x="20" y="20" width="760" height="460" rx="16" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="2"/>
+  
+  <!-- App Header / Toolbar -->
+  <rect x="20" y="20" width="760" height="52" rx="16" fill="#FFFFFF"/>
+  <rect x="20" y="56" width="760" height="16" fill="#FFFFFF"/>
+  <line x1="20" y1="72" x2="780" y2="72" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="50" cy="46" r="6" fill="#EF4444"/>
+  <circle cx="70" cy="46" r="6" fill="#F59E0B"/>
+  <circle cx="90" cy="46" r="6" fill="#10B981"/>
+  <rect x="130" y="36" width="180" height="20" rx="6" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <text x="145" y="50" fill="#475569" font-family="system-ui, sans-serif" font-size="11" font-weight="600">researchhub.internal/collab</text>
+  
+  <rect x="640" y="34" width="110" height="24" rx="6" fill="#2563EB"/>
+  <text x="660" y="50" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600">+ New Study</text>
+
+  <!-- Sidebar -->
+  <rect x="20" y="72" width="180" height="408" rx="0" fill="#FFFFFF"/>
+  <line x1="200" y1="72" x2="200" y2="480" stroke="#E2E8F0" stroke-width="1.5"/>
+  
+  <rect x="36" y="96" width="148" height="32" rx="8" fill="#EFF6FF"/>
+  <rect x="46" y="106" width="12" height="12" rx="3" fill="#2563EB"/>
+  <text x="68" y="117" fill="#2563EB" font-family="system-ui, sans-serif" font-size="12" font-weight="700">All Workspaces</text>
+  
+  <text x="68" y="152" fill="#475569" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Milestones</text>
+  <text x="68" y="186" fill="#475569" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Document Hub</text>
+  <text x="68" y="220" fill="#475569" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Team Members</text>
+  <text x="68" y="254" fill="#475569" font-family="system-ui, sans-serif" font-size="12" font-weight="500">Analytics</text>
+
+  <!-- Main Canvas -->
+  <!-- Top Stat Cards -->
+  <rect x="220" y="96" width="160" height="74" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="236" y="120" fill="#475569" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Active Papers</text>
+  <text x="236" y="152" fill="#0F172A" font-family="system-ui, sans-serif" font-size="24" font-weight="800">12</text>
+  <circle cx="350" cy="133" r="16" fill="#EFF6FF"/>
+  <rect x="344" y="127" width="12" height="12" rx="2" fill="#2563EB"/>
+
+  <rect x="400" y="96" width="160" height="74" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="416" y="120" fill="#475569" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Peer Reviews</text>
+  <text x="416" y="152" fill="#0F172A" font-family="system-ui, sans-serif" font-size="24" font-weight="800">28</text>
+  <circle cx="530" cy="133" r="16" fill="#EFF6FF"/>
+  <rect x="524" y="127" width="12" height="12" rx="2" fill="#2563EB"/>
+
+  <rect x="580" y="96" width="180" height="74" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="596" y="120" fill="#475569" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Tasks Completed</text>
+  <text x="596" y="152" fill="#2563EB" font-family="system-ui, sans-serif" font-size="24" font-weight="800">94.2%</text>
+
+  <!-- Project Kanban & Milestones -->
+  <rect x="220" y="190" width="340" height="268" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="240" y="218" fill="#0F172A" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Project Milestone Board</text>
+  
+  <rect x="240" y="236" width="300" height="56" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="252" y="250" width="8" height="28" rx="4" fill="#2563EB"/>
+  <text x="270" y="262" fill="#0F172A" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Dataset Preprocessing Pipeline</text>
+  <text x="270" y="280" fill="#475569" font-family="system-ui, sans-serif" font-size="10">8 / 10 subtasks finished • High priority</text>
+
+  <rect x="240" y="304" width="300" height="56" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="252" y="318" width="8" height="28" rx="4" fill="#10B981"/>
+  <text x="270" y="330" fill="#0F172A" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Literature Review Compilation</text>
+  <text x="270" y="348" fill="#475569" font-family="system-ui, sans-serif" font-size="10">Approved by team mentor • 4 citations</text>
+
+  <rect x="240" y="372" width="300" height="56" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="252" y="386" width="8" height="28" rx="4" fill="#F59E0B"/>
+  <text x="270" y="398" fill="#0F172A" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Peer Collaboration & Notes</text>
+  <text x="270" y="416" fill="#475569" font-family="system-ui, sans-serif" font-size="10">3 active reviewers syncing changes</text>
+
+  <!-- Document & Team Activity Panel -->
+  <rect x="580" y="190" width="180" height="268" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="596" y="218" fill="#0F172A" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Team Synergies</text>
+  
+  <circle cx="612" cy="254" r="14" fill="#2563EB"/>
+  <text x="607" y="259" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">LB</text>
+  <text x="636" y="250" fill="#0F172A" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Lohith B.</text>
+  <text x="636" y="264" fill="#475569" font-family="system-ui, sans-serif" font-size="10">Lead Developer</text>
+
+  <circle cx="612" cy="300" r="14" fill="#64748B"/>
+  <text x="607" y="305" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SR</text>
+  <text x="636" y="296" fill="#0F172A" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Research Team</text>
+  <text x="636" y="310" fill="#475569" font-family="system-ui, sans-serif" font-size="10">Contributor</text>
+
+  <rect x="596" y="340" width="148" height="90" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="608" y="362" fill="#1D4ED8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Real-time Docs</text>
+  <text x="608" y="380" fill="#2563EB" font-family="system-ui, sans-serif" font-size="10">Shared cloud storage</text>
+  <text x="608" y="396" fill="#2563EB" font-family="system-ui, sans-serif" font-size="10">Role-based access</text>
+  <text x="608" y="412" fill="#2563EB" font-family="system-ui, sans-serif" font-size="10">Version tracking</text>
+</svg>
+
