@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useAppReducedMotion } from '../utils/motion';
 
 export function useCountUp(
   target: number | undefined,
@@ -7,7 +7,7 @@ export function useCountUp(
   decimals = 0,
   durationMs = 1100
 ): string {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useAppReducedMotion();
   const [display, setDisplay] = useState<string>(() =>
     target !== undefined ? target.toFixed(decimals) : ''
   );

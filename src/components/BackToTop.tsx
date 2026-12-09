@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useScroll } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { scrollToSection } from '../utils/scroll';
+import { DURATION_REDUCED_FADE, useAppReducedMotion } from '../utils/motion';
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
   const { scrollYProgress } = useScroll();
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useAppReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 400);
@@ -20,12 +21,12 @@ export default function BackToTop() {
         <motion.button
           type="button"
           onClick={() => scrollToSection('#home', 0)}
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16, scale: 0.9 }}
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.9 }}
           whileHover={prefersReducedMotion ? undefined : { y: -3 }}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: prefersReducedMotion ? DURATION_REDUCED_FADE : 0.25 }}
           aria-label="Scroll back to top"
           className="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full glass-card text-[var(--text)] flex items-center justify-center group hover:border-[var(--border-accent)] hover:shadow-glow transition-all"
         >

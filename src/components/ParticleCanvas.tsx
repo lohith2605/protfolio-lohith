@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
+import { useAppReducedMotion } from '../utils/motion';
 
 interface Particle {
   x: number;
@@ -13,7 +13,7 @@ interface Particle {
 
 export default function ParticleCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useAppReducedMotion();
   const { theme } = useTheme();
 
   useEffect(() => {
@@ -23,6 +23,7 @@ export default function ParticleCanvas() {
     if (!ctx) return;
 
     const rgb = theme === 'blue' ? '59, 130, 246' : '212, 175, 55';
+    const altRgb = theme === 'blue' ? '59, 130, 246' : '245, 230, 168';
     let animationId = 0;
     let width = 0;
     let height = 0;
@@ -61,7 +62,7 @@ export default function ParticleCanvas() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+        ctx.fillStyle = `rgba(${i % 4 === 0 ? altRgb : rgb}, ${p.alpha})`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {

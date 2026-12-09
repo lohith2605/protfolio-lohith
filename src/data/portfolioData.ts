@@ -71,7 +71,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
-  category: 'MERN / Full Stack' | 'ML / DL';
+  category: 'MERN / Full Stack' | 'AI / ML';
   badge: string;
   shortDescription: string;
   problem: string;
@@ -280,7 +280,8 @@ export const projectsData: ProjectItem[] = [
       'MongoDB persistence with synchronized progress metrics',
     ],
     techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
-    image: '/projects/edutrack.png',
+    // Using dark gradient cover to match other cards (screenshot available at /projects/edutrack.png)
+    image: '',
     github: 'https://github.com/lohith2605/Edu-Track-fullstack',
     // TODO: Add live deployed URL when available
     demo: null,
@@ -304,7 +305,8 @@ export const projectsData: ProjectItem[] = [
       'Responsive dashboard designed for mobile & desktop',
     ],
     techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'JWT'],
-    image: '/projects/vidyamitra.png',
+    // Using dark gradient cover to match other cards (screenshot available at /projects/vidyamitra.png)
+    image: '',
     github: 'https://github.com/lohith2605/Vidya-Mitra',
     // TODO: Add live deployed URL when available
     demo: null,
@@ -384,34 +386,36 @@ export const projectsData: ProjectItem[] = [
     demo: null,
   },
   {
-    id: 'crime-data-prediction',
-    title: 'Crime Data Analysis & Prediction',
-    subtitle: 'Machine Learning & Deep Learning',
-    category: 'ML / DL',
-    badge: 'ML / DL',
+    id: 'emotion-aware-ensemble-learning',
+    title: 'Emotion-Aware Ensemble Learning',
+    subtitle: 'Workplace Stress Level Detection',
+    category: 'AI / ML',
+    badge: 'AI / ML',
     shortDescription:
-      'A predictive analytics pipeline applying machine learning and deep learning models to identify crime hotspots, temporal patterns, and risk trends.',
+      'A machine learning system that detects typing mistakes to estimate employee stress as low, medium or high, so companies can act early.',
     problem:
-      'Raw historical crime records are difficult to interpret without spatio-temporal modeling to surface actionable patterns and seasonal risk shifts.',
+      'Stressed employees tend to make more mistakes at work, but companies have no simple way to notice rising stress before it affects quality and wellbeing.',
     myContribution:
-      'Built the data preprocessing and feature engineering pipeline, evaluated classification/sequence models, and visualized hotspot trends.',
+      // TODO: replace with what YOU built (for example preprocessing, model training, evaluation)
+      'TODO: describe your part of the project.',
     features: [
-      'Spatio-temporal exploratory data analysis & hotspot clustering',
-      'Predictive modeling with ensemble ML & deep neural sequences',
-      'Time-series trend visualization across regions and categories',
-      'Clean feature preprocessing for imbalanced incident datasets',
+      'Detects typing mistakes and behavior patterns as stress signals',
+      'Classifies stress level as low, medium or high',
+      'Suggests solutions based on the detected stress level',
+      'Gives companies insight to take precautions early',
     ],
-    techStack: ['Python', 'Machine Learning', 'Deep Learning', 'Pandas', 'Scikit-Learn'],
-    // TODO: Replace SVG with an actual notebook/dashboard screenshot if available
-    image: '/projects/crime-analysis.svg',
-    // TODO: Replace with exact repository URL for Crime Data Analysis & Prediction
-    github: 'https://github.com/lohith2605',
+    // TODO: confirm the libraries and models you actually used
+    techStack: ['Python', 'Machine Learning', 'Ensemble Learning'],
+    // TODO: add a screenshot of the results (stress-level output, accuracy chart or notebook)
+    image: '/projects/emotion-aware-ml.webp',
+    github:
+      'https://github.com/lohith2605/Emotion-Aware-Ensemble-Learning-for-Mental-Health-Diagnosis',
     demo: null,
   },
 ];
 
 export const youtubeData: YoutubeData = {
-  channelName: 'Lohith Tech • Tanglish',
+  channelName: 'Lohith Learnings',
   languageTag: 'Tanglish (Telugu + English)',
   tagline: 'Sharing My DSA in Java & Full Stack Web Dev Journey for B.Tech Students',
   description:

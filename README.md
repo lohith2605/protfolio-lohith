@@ -26,7 +26,7 @@ protfolio-lohith/
 │       ├── learn-space-lms.svg
 │       ├── utsav.svg
 │       ├── researchhub.svg
-│       └── crime-analysis.svg
+│       └── emotion-aware-ml.webp (optional cover; gradient fallback used if missing)
 ├── src/
 │   ├── components/       # Navbar, Preloader, CustomCursor, ParticleCanvas, ProjectCard, ProjectModal, etc.
 │   ├── context/          # ThemeContext (Gold / Blue switcher + localStorage persistence)
@@ -70,7 +70,7 @@ All portfolio copy, stats, skills, timeline items, projects, YouTube links, achi
 Search for `TODO:` inside `src/data/portfolioData.ts` to quickly fill in optional details:
 - `personalInfo.stats` — update your exact Tanglish YouTube video count.
 - `youtubeData.channelUrl` & `personalInfo.socials.youtube` — set your exact YouTube channel URL.
-- `projectsData` — add live demo URLs, exact GitHub repo links for `Learn Space LMS`, `Utsav`, `Research Collaboration Tool`, and `Crime Data Analysis & Prediction`, or replace placeholder SVG previews with screenshots.
+- `projectsData` — add live demo URLs, exact GitHub repo links for `Learn Space LMS`, `Utsav`, and `Research Collaboration Tool`, or replace placeholder SVG/cover previews with screenshots.
 - `contactConfig.formspreeEndpoint` — paste your Formspree form URL (e.g. `https://formspree.io/f/xxxxxxx`) to submit directly without opening the visitor's email client.
 
 ---

@@ -1,20 +1,27 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projectsData, ProjectItem } from '../data/portfolioData';
 import SectionHeader from '../components/SectionHeader';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
+import {
+  DURATION_REDUCED_FADE,
+  EASE_PREMIUM,
+  useAppReducedMotion,
+  VIEWPORT_REVEAL,
+} from '../utils/motion';
 
-const categories: ('All' | 'MERN / Full Stack' | 'ML / DL')[] = [
-  'All',
-  'MERN / Full Stack',
-  'ML / DL',
+type FilterValue = 'All' | ProjectItem['category'];
+
+const filterTabs: { label: string; value: FilterValue }[] = [
+  { label: 'All', value: 'All' },
+  { label: 'Web Apps', value: 'MERN / Full Stack' },
+  { label: 'AI-ML', value: 'AI / ML' },
 ];
 
 export default function Projects() {
-  const [activeCategory, setActiveCategory] = useState<
-    'All' | 'MERN / Full Stack' | 'ML / DL'
-  >('All');
+  const prefersReducedMotion = useAppReducedMotion();
+  const [activeCategory, setActiveCategory] = useState<FilterValue>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -23,13 +30,18 @@ export default function Projects() {
       ? projectsData
       : projectsData.filter((p) => p.category === activeCategory);
 
-  const handleOpen = (project: ProjectItem) => {
+  const handleOpen = useCallback((project: ProjectItem) => {
     setSelectedProject(project);
     setModalOpen(true);
-  };
+  }, []);
+
+  const handleClose = useCallback(() => {
+    setModalOpen(false);
+  }, []);
 
   return (
-    <section
+    <>
+      <section
       id="projects"
       className="relative py-20 md:py-28 bg-[var(--bg)] border-b border-[var(--border)] overflow-hidden"
     >
@@ -39,30 +51,38 @@ export default function Projects() {
             <SectionHeader
               eyebrow="04 / Featured Projects"
               title="Selected Engineering Work"
-              description="Full-stack MERN platforms, interactive campus tools, and predictive ML/DL analytics."
+              description="Full-stack MERN platforms, interactive campus tools, and machine learning projects."
             />
           </div>
 
           {/* Animated Category Filter Tabs */}
-          <div
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_REVEAL}
+            transition={{
+              duration: prefersReducedMotion ? DURATION_REDUCED_FADE : 0.65,
+              delay: prefersReducedMotion ? 0 : 0.12,
+              ease: EASE_PREMIUM,
+            }}
             role="tablist"
             aria-label="Filter projects by category"
             className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl glass-card self-start lg:mb-16"
           >
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat;
+            {filterTabs.map((tab) => {
+              const isActive = activeCategory === tab.value;
               const count =
-                cat === 'All'
+                tab.value === 'All'
                   ? projectsData.length
-                  : projectsData.filter((p) => p.category === cat).length;
+                  : projectsData.filter((p) => p.category === tab.value).length;
 
               return (
                 <button
-                  key={cat}
+                  key={tab.label}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => setActiveCategory(tab.value)}
                   className={`relative px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
                     isActive
                       ? 'text-[var(--accent-contrast)]'
@@ -72,16 +92,20 @@ export default function Projects() {
                   {isActive && (
                     <motion.span
                       layoutId="project-category-pill"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                      className="absolute inset-0 rounded-lg bg-[var(--accent)] shadow-glow -z-0"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0.15 }
+                          : {
+                              type: 'spring',
+                              stiffness: 380,
+                              damping: 30,
+                            }
+                      }
+                      className="absolute inset-0 rounded-lg bg-[var(--accent)] shadow-glow -z-0 gold-metallic-pill"
                     />
                   )}
                   <span className="relative z-10 inline-flex items-center gap-1.5">
-                    <span>{cat}</span>
+                    <span>{tab.label}</span>
                     <span className="font-mono text-[10px] opacity-80">
                       ({count})
                     </span>
@@ -89,7 +113,7 @@ export default function Projects() {
                 </button>
               );
             })}
-          </div>
+          </motion.div>
         </div>
 
         {/* Animated Responsive Grid */}
@@ -108,13 +132,14 @@ export default function Projects() {
             ))}
           </AnimatePresence>
         </motion.div>
-
-        <ProjectModal
-          project={selectedProject}
-          isOpen={modalOpen}
-          onClose={() => setModalOpen(false)}
-        />
       </div>
     </section>
+
+    <ProjectModal
+      project={selectedProject}
+      isOpen={modalOpen}
+      onClose={handleClose}
+    />
+    </>
   );
 }

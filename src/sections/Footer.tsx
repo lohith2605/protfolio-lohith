@@ -1,5 +1,6 @@
 import { MouseEvent } from 'react';
-import { ArrowUp, Mail } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Mail } from 'lucide-react';
 import { navLinks, personalInfo } from '../data/portfolioData';
 import {
   GithubIcon,
@@ -8,25 +9,50 @@ import {
   YoutubeIcon,
 } from '../components/Icons';
 import { scrollToSection } from '../utils/scroll';
+import {
+  createFadeUpVariants,
+  createStaggerContainer,
+  useAppReducedMotion,
+  VIEWPORT_FOOTER,
+} from '../utils/motion';
 
 export default function Footer() {
+  const prefersReducedMotion = useAppReducedMotion();
+
   const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     scrollToSection(href, 80);
   };
 
+  const socialItems = [
+    { label: 'GitHub', href: personalInfo.socials.github, Icon: GithubIcon, external: true },
+    { label: 'LinkedIn', href: personalInfo.socials.linkedin, Icon: LinkedinIcon, external: true },
+    { label: 'LeetCode', href: personalInfo.socials.leetcode, Icon: LeetcodeIcon, external: true },
+    { label: 'YouTube', href: personalInfo.socials.youtube, Icon: YoutubeIcon, external: true },
+    { label: 'Email', href: `mailto:${personalInfo.email}`, Icon: Mail, external: false },
+  ];
+
   return (
     <footer className="bg-[var(--bg)] text-[var(--text)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-14">
+      <motion.div
+        variants={createStaggerContainer(prefersReducedMotion, 0.12, 0.05)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT_FOOTER}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-14"
+      >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[var(--border)]">
           {/* Identity */}
-          <div className="md:col-span-5 space-y-3">
+          <motion.div
+            variants={createFadeUpVariants(prefersReducedMotion, 28, 0.68, 0.98)}
+            className="md:col-span-5 space-y-3"
+          >
             <a
               href="#home"
               onClick={(e) => handleNavClick(e, '#home')}
-              className="inline-flex items-center gap-2.5"
+              className="group inline-flex items-center gap-2.5"
             >
-              <span className="w-8 h-8 rounded-lg glass-card border-[var(--border-accent)] flex items-center justify-center font-display text-xs font-bold text-[var(--accent)]">
+              <span className="w-8 h-8 rounded-lg glass-card border-[var(--border-accent)] flex items-center justify-center font-display text-xs font-bold text-[var(--accent)] group-hover:shadow-glow transition-shadow">
                 {personalInfo.initials}
               </span>
               <span className="font-display text-lg font-bold tracking-tight">
@@ -41,10 +67,13 @@ export default function Footer() {
             <p className="font-mono text-[11px] text-[var(--muted)]">
               {personalInfo.college} &bull; Class of 2027
             </p>
-          </div>
+          </motion.div>
 
           {/* Quick Navigation */}
-          <div className="md:col-span-4">
+          <motion.div
+            variants={createFadeUpVariants(prefersReducedMotion, 28, 0.68, 0.98)}
+            className="md:col-span-4"
+          >
             <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)] mb-3.5">
               Navigation
             </h4>
@@ -54,82 +83,56 @@ export default function Footer() {
                   key={link.id}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors w-fit"
+                  className="group relative text-[var(--muted)] hover:text-[var(--accent)] transition-colors w-fit pb-0.5"
                 >
-                  {link.name}
+                  <span>{link.name}</span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-0 right-0 bottom-0 h-[1.5px] rounded-full bg-[var(--accent)] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                  />
                 </a>
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Socials & Back to Top */}
-          <div className="md:col-span-3 flex flex-col md:items-end justify-between gap-4">
+          {/* Socials */}
+          <motion.div
+            variants={createFadeUpVariants(prefersReducedMotion, 28, 0.68, 0.98)}
+            className="md:col-span-3 flex flex-col md:items-end justify-start gap-4"
+          >
             <div className="flex items-center gap-2">
-              <a
-                href={personalInfo.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="p-2.5 rounded-lg glass-card text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] transition-colors"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={personalInfo.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="p-2.5 rounded-lg glass-card text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] transition-colors"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={personalInfo.socials.leetcode}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LeetCode"
-                className="p-2.5 rounded-lg glass-card text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] transition-colors"
-              >
-                <LeetcodeIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={personalInfo.socials.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="p-2.5 rounded-lg glass-card text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] transition-colors"
-              >
-                <YoutubeIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={`mailto:${personalInfo.email}`}
-                aria-label="Email"
-                className="p-2.5 rounded-lg glass-card text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
+              {socialItems.map(({ label, href, Icon, external }) => (
+                <motion.a
+                  key={label}
+                  href={href}
+                  {...(external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                  aria-label={label}
+                  whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.07 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
+                  transition={{ duration: 0.18 }}
+                  className="p-2.5 rounded-lg glass-card text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] hover:shadow-glow transition-colors"
+                >
+                  <Icon className="w-4 h-4" />
+                </motion.a>
+              ))}
             </div>
-
-            <button
-              type="button"
-              onClick={() => scrollToSection('#home', 0)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-card text-xs font-medium text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--border-accent)] transition-colors w-fit"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5 text-[var(--accent)]" />
-            </button>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted)]">
+        <motion.div
+          variants={createFadeUpVariants(prefersReducedMotion, 20, 0.65, 0.99)}
+          className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted)]"
+        >
           <p>
             &copy; {new Date().getFullYear()} {personalInfo.fullName}. All rights reserved.
           </p>
           <p className="font-mono text-[11px]">
             Built with React, Vite, Tailwind CSS &amp; Framer Motion
           </p>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </footer>
   );
 }

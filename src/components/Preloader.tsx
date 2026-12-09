@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { personalInfo } from '../data/portfolioData';
+import { useAppReducedMotion } from '../utils/motion';
 
 interface PreloaderProps {
   isVisible: boolean;
@@ -8,7 +9,7 @@ interface PreloaderProps {
 }
 
 export default function Preloader({ isVisible, onComplete }: PreloaderProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useAppReducedMotion();
 
   useEffect(() => {
     if (!isVisible) return;

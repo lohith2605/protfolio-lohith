@@ -31,7 +31,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     const meta = document.getElementById('theme-color-meta');
     if (meta) {
-      meta.setAttribute('content', theme === 'blue' ? '#05080f' : '#0a0a0a');
+      meta.setAttribute('content', theme === 'blue' ? '#05080f' : '#050505');
     }
   }, [theme]);
 

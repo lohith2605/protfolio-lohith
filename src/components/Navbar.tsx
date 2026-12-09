@@ -1,10 +1,11 @@
 import { useState, useEffect, MouseEvent } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, Palette } from 'lucide-react';
 import { navLinks, personalInfo } from '../data/portfolioData';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useTheme } from '../context/ThemeContext';
 import { scrollToSection } from '../utils/scroll';
+import { DURATION_REDUCED_FADE, EASE_PREMIUM, useAppReducedMotion } from '../utils/motion';
 
 const sectionIds = navLinks.map((l) => l.id);
 
@@ -13,7 +14,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const activeSection = useActiveSection(sectionIds, 160);
   const { theme, toggleTheme } = useTheme();
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useAppReducedMotion();
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -58,7 +59,13 @@ export default function Navbar() {
         aria-hidden="true"
       />
 
-      <header
+      <motion.header
+        initial={prefersReducedMotion ? { opacity: 0, y: 0 } : { opacity: 0, y: -14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: prefersReducedMotion ? DURATION_REDUCED_FADE : 0.45,
+          ease: EASE_PREMIUM,
+        }}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
             ? 'bg-[var(--bg)]/85 backdrop-blur-xl border-b border-[var(--border)] py-3 shadow-glass'
@@ -91,7 +98,7 @@ export default function Navbar() {
                     key={link.id}
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
-                    className={`relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors ${
+                    className={`group relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors ${
                       isActive
                         ? 'text-[var(--accent-contrast)] font-semibold'
                         : 'text-[var(--muted)] hover:text-[var(--text)]'
@@ -100,15 +107,25 @@ export default function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="active-nav-pill"
-                        transition={{
-                          type: 'spring',
-                          stiffness: 380,
-                          damping: 32,
-                        }}
-                        className="absolute inset-0 rounded-full bg-[var(--accent)] shadow-glow -z-10"
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0.15 }
+                            : {
+                                type: 'spring',
+                                stiffness: 380,
+                                damping: 32,
+                              }
+                        }
+                        className="absolute inset-0 rounded-full bg-[var(--accent)] shadow-glow -z-10 gold-metallic-pill"
                       />
                     )}
                     <span>{link.name}</span>
+                    {!isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-3.5 right-3.5 bottom-1 h-[1.5px] rounded-full bg-[var(--accent)] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                      />
+                    )}
                   </a>
                 );
               })}
@@ -116,18 +133,20 @@ export default function Navbar() {
 
             {/* Desktop Actions: Theme Toggle */}
             <div className="hidden lg:flex items-center gap-2.5">
-              <button
+              <motion.button
                 type="button"
                 onClick={toggleTheme}
                 aria-label={nextPaletteLabel}
                 title={nextPaletteLabel}
+                whileHover={prefersReducedMotion ? undefined : { y: -1, scale: 1.03 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
                 className="inline-flex items-center gap-2 px-3 py-2 rounded-xl glass-card text-xs font-medium text-[var(--text)] hover:border-[var(--border-accent)] hover:shadow-glow transition-all"
               >
                 <Palette className="w-3.5 h-3.5 text-[var(--accent)]" />
                 <span className="font-mono">
                   {theme === 'gold' ? 'Gold' : 'Blue'}
                 </span>
-              </button>
+              </motion.button>
             </div>
 
             {/* Mobile Controls */}
@@ -154,7 +173,7 @@ export default function Navbar() {
             </div>
           </nav>
         </div>
-      </header>
+      </motion.header>
 
       {/* Mobile Slide-In Drawer */}
       <AnimatePresence>
@@ -204,12 +223,15 @@ export default function Navbar() {
                         key={link.id}
                         href={link.href}
                         onClick={(e) => handleLinkClick(e, link.href)}
-                        initial={prefersReducedMotion ? false : { opacity: 0, x: 14 }}
+                        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 14 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.04, duration: 0.25 }}
+                        transition={{
+                          delay: idx * 0.04,
+                          duration: prefersReducedMotion ? DURATION_REDUCED_FADE : 0.25,
+                        }}
                         className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                           isActive
-                            ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold shadow-glow'
+                            ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold shadow-glow gold-metallic-pill'
                             : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--card)]'
                         }`}
                       >

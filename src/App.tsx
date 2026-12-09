@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { MotionConfig, useReducedMotion } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import { ThemeProvider } from './context/ThemeContext';
+import { isForceMotionEnabled, useAppReducedMotion } from './utils/motion';
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
@@ -17,8 +18,8 @@ import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 
 function PortfolioShell() {
-  const [showPreloader, setShowPreloader] = useState(true);
-  const prefersReducedMotion = useReducedMotion();
+  const [showPreloader, setShowPreloader] = useState(false);
+  const prefersReducedMotion = useAppReducedMotion();
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -70,9 +71,10 @@ function PortfolioShell() {
 }
 
 export default function App() {
+  const forceMotion = isForceMotionEnabled();
   return (
     <ThemeProvider>
-      <MotionConfig reducedMotion="user">
+      <MotionConfig reducedMotion={forceMotion ? 'never' : 'user'}>
         <PortfolioShell />
       </MotionConfig>
     </ThemeProvider>

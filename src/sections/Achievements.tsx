@@ -1,10 +1,16 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Award } from 'lucide-react';
 import { achievementsData } from '../data/portfolioData';
 import SectionHeader from '../components/SectionHeader';
+import {
+  DURATION_REDUCED_FADE,
+  EASE_PREMIUM,
+  useAppReducedMotion,
+  VIEWPORT_REVEAL,
+} from '../utils/motion';
 
 export default function Achievements() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useAppReducedMotion();
 
   return (
     <section
@@ -23,23 +29,43 @@ export default function Achievements() {
             <motion.div
               key={item.id}
               initial={
-                prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 22 }
+                prefersReducedMotion
+                  ? { opacity: 0, y: 0, scale: 1 }
+                  : { opacity: 0, y: 38, scale: 0.96 }
               }
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={VIEWPORT_REVEAL}
               transition={{
-                duration: 0.5,
-                delay: idx * 0.08,
-                ease: [0.22, 1, 0.36, 1],
+                duration: prefersReducedMotion ? DURATION_REDUCED_FADE : 0.7,
+                delay: prefersReducedMotion ? idx * 0.05 : idx * 0.12,
+                ease: EASE_PREMIUM,
               }}
-              whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-              className="p-5 rounded-2xl glass-card glass-card-hover flex flex-col justify-between"
+              whileHover={prefersReducedMotion ? undefined : { y: -6 }}
+              className="group p-5 rounded-2xl glass-card glass-card-hover flex flex-col justify-between will-change-transform"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="p-2 rounded-lg bg-[var(--glow-soft)] border border-[var(--border-accent)] text-[var(--accent)]">
+                  <motion.div
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 0, scale: 1, rotate: 0 }
+                        : { scale: 0.55, rotate: -14 }
+                    }
+                    whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                    viewport={VIEWPORT_REVEAL}
+                    transition={{
+                      duration: prefersReducedMotion ? DURATION_REDUCED_FADE : 0.55,
+                      delay: prefersReducedMotion ? idx * 0.05 : idx * 0.12 + 0.12,
+                      ease: EASE_PREMIUM,
+                    }}
+                    className={`p-2 rounded-lg bg-[var(--glow-soft)] border border-[var(--border-accent)] text-[var(--accent)] ${
+                      prefersReducedMotion
+                        ? ''
+                        : 'transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3'
+                    }`}
+                  >
                     <Award className="w-4 h-4" />
-                  </div>
+                  </motion.div>
                   <span className="font-mono text-[11px] text-[var(--muted)]">
                     {item.date}
                   </span>

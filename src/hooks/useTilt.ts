@@ -1,5 +1,5 @@
 import { useState, useCallback, MouseEvent } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useAppReducedMotion } from '../utils/motion';
 
 interface TiltState {
   rotateX: number;
@@ -18,7 +18,7 @@ const initialState: TiltState = {
 };
 
 export function useTilt(maxTilt = 5) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useAppReducedMotion();
   const [tilt, setTilt] = useState<TiltState>(initialState);
 
   const handleMouseMove = useCallback(
